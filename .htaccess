@@ -1,0 +1,8 @@
+# Lindungi file konfigurasi sensitif & modul backend dari akses HTTP langsung di XAMPP
+Options -Indexes
+
+<FilesMatch "^(\.env|\.env\.example|\.gitignore|package\.json|package-lock\.json|composer\.json)$">
+  Require all denied
+</FilesMatch>
+
+RedirectMatch 403 ^/(.*/)?(ai|node_modules|storage)/

@@ -1,0 +1,14 @@
+{
+  "name": "pasar-sleman-2-ai",
+  "version": "1.0.0",
+  "description": "Integrasi Google Gen AI (@google/genai) untuk Asisten Pasar Sleman Unit 2",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test-ai": "node ai/test-ai.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.7"
+  }
+}

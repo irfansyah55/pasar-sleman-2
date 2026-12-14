@@ -1,0 +1,14 @@
+# Environment & Kredensial
+.env
+.env.local
+.env.*.local
+
+# Dependencies & Cache
+node_modules/
+package-lock.json
+
+# Runtime & Upload Lokal
+storage/sessions/
+uploads/bukti/*
+!uploads/bukti/*.svg
+!uploads/bukti/.gitkeep

@@ -1,0 +1,11 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../config/app.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/ai_service.php';
+require_once __DIR__ . '/bot_engine.php';
+
+load_project_env();

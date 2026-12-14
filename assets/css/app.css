@@ -1,0 +1,40 @@
+/* Design System Pasar Sleman Terang — Shared Styles */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Focus ring konsisten WCAG AAA (#005133, 2px solid, offset 2px) */
+:focus-visible {
+  outline: 2px solid #005133;
+  outline-offset: 2px;
+}
+
+/* Scrollbar halus untuk split-view & chat feed */
+.sleman-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.sleman-scroll::-webkit-scrollbar-track {
+  background: #F1F5EF;
+}
+.sleman-scroll::-webkit-scrollbar-thumb {
+  background: #BEC9C0;
+  border-radius: 9999px;
+}
+.sleman-scroll::-webkit-scrollbar-thumb:hover {
+  background: #6F7A72;
+}
+
+/* Receipt inspector pan/zoom container */
+.receipt-stage {
+  background-image: radial-gradient(#BEC9C0 1px, transparent 1px);
+  background-size: 16px 16px;
+}
