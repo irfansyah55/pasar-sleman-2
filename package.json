@@ -5,10 +5,20 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "build": "vite build web --outDir ../dist --emptyOutDir",
     "test-ai": "node ai/test-ai.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",
-    "dotenv": "^16.4.7"
+    "@netlify/blobs": "^11.1.13",
+    "@netlify/database": "^2.0.4",
+    "@netlify/identity": "^2.0.1",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^1.0.0-beta.22",
+    "papaparse": "^5.7.1"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^1.0.0-beta.22",
+    "vite": "^8.4.2"
   }
 }

@@ -1,0 +1,43 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/index.php"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/login.php"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/verifikasi.php"
+  to = "/#verifikasi"
+  status = 301
+
+[[redirects]]
+  from = "/tagihan.php"
+  to = "/#tagihan"
+  status = 301
+
+[[redirects]]
+  from = "/eskalasi_faq.php"
+  to = "/#faq"
+  status = 301
+
+[[redirects]]
+  from = "/bot.php"
+  to = "/#simulasi"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "same-origin"

@@ -5,7 +5,7 @@
 
 # Dependencies & Cache
 node_modules/
-package-lock.json
+dist/
 
 # Runtime & Upload Lokal
 storage/sessions/
