@@ -1,0 +1,724 @@
+{
+  "version": "8",
+  "dialect": "postgres",
+  "id": "9d5aea93-fe77-47b9-bf4c-4335ae85b2ab",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "ddl": [
+    {
+      "values": [
+        "tunai",
+        "transfer"
+      ],
+      "name": "metode_bayar",
+      "entityType": "enums",
+      "schema": "public"
+    },
+    {
+      "values": [
+        "publik",
+        "pedagang"
+      ],
+      "name": "status_akses",
+      "entityType": "enums",
+      "schema": "public"
+    },
+    {
+      "values": [
+        "menunggu",
+        "disetujui",
+        "ditolak"
+      ],
+      "name": "status_bukti",
+      "entityType": "enums",
+      "schema": "public"
+    },
+    {
+      "values": [
+        "belum_bayar",
+        "menunggu_verifikasi",
+        "lunas",
+        "ditolak"
+      ],
+      "name": "status_tagihan",
+      "entityType": "enums",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "bukti_bayar",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "eskalasi",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "dokumen_faq",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "pedagang",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "tagihan",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "bukti_bayar"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "tagihan_id",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "bukti_bayar"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "file_key",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "bukti_bayar"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "file_type",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "bukti_bayar"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "file_hash",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "bukti_bayar"
+    },
+    {
+      "type": "status_bukti",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'menunggu'",
+      "generated": null,
+      "identity": null,
+      "name": "status",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "bukti_bayar"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "name": "catatan",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "bukti_bayar"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "verifikator",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "bukti_bayar"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "dibuat",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "bukti_bayar"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "diverifikasi",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "bukti_bayar"
+    },
+    {
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "eskalasi"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "pertanyaan",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "eskalasi"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "name": "dibuat",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "eskalasi"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "catatan",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "eskalasi"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "ditinjau",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "eskalasi"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "peninjau",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "eskalasi"
+    },
+    {
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "dokumen_faq"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "judul",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "dokumen_faq"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "kategori",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "dokumen_faq"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "sumber",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "dokumen_faq"
+    },
+    {
+      "type": "status_akses",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'publik'",
+      "generated": null,
+      "identity": null,
+      "name": "akses",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "dokumen_faq"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'v1.0'",
+      "generated": null,
+      "identity": null,
+      "name": "versi",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "dokumen_faq"
+    },
+    {
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "berlaku",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "dokumen_faq"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "kata_kunci",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "dokumen_faq"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "isi",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "dokumen_faq"
+    },
+    {
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pedagang"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "nama",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pedagang"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "nomor_hp",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pedagang"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "nomor_lapak",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pedagang"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "blok",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pedagang"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "name": "komoditas",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "pedagang"
+    },
+    {
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tagihan"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "pedagang_id",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tagihan"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "periode",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tagihan"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "nominal",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tagihan"
+    },
+    {
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "jatuh_tempo",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tagihan"
+    },
+    {
+      "type": "status_tagihan",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'belum_bayar'",
+      "generated": null,
+      "identity": null,
+      "name": "status",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tagihan"
+    },
+    {
+      "type": "metode_bayar",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "metode_bayar",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tagihan"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "tagihan_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "\"status\" = 'menunggu'",
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "satu_bukti_menunggu_per_tagihan",
+      "entityType": "indexes",
+      "schema": "public",
+      "table": "bukti_bayar"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "tagihan_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "tagihan",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "bukti_bayar_tagihan_id_tagihan_id_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "bukti_bayar"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "pedagang_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "pedagang",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "tagihan_pedagang_id_pedagang_id_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "tagihan"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "bukti_bayar_pkey",
+      "schema": "public",
+      "table": "bukti_bayar",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "eskalasi_pkey",
+      "schema": "public",
+      "table": "eskalasi",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "dokumen_faq_pkey",
+      "schema": "public",
+      "table": "dokumen_faq",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "pedagang_pkey",
+      "schema": "public",
+      "table": "pedagang",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "tagihan_pkey",
+      "schema": "public",
+      "table": "tagihan",
+      "entityType": "pks"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "pedagang_id",
+        "periode"
+      ],
+      "nullsNotDistinct": false,
+      "name": "tagihan_pedagang_id_periode_unique",
+      "entityType": "uniques",
+      "schema": "public",
+      "table": "tagihan"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "file_key"
+      ],
+      "nullsNotDistinct": false,
+      "name": "bukti_bayar_file_key_key",
+      "schema": "public",
+      "table": "bukti_bayar",
+      "entityType": "uniques"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "file_hash"
+      ],
+      "nullsNotDistinct": false,
+      "name": "bukti_bayar_file_hash_key",
+      "schema": "public",
+      "table": "bukti_bayar",
+      "entityType": "uniques"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "nomor_lapak"
+      ],
+      "nullsNotDistinct": false,
+      "name": "pedagang_nomor_lapak_key",
+      "schema": "public",
+      "table": "pedagang",
+      "entityType": "uniques"
+    }
+  ],
+  "renames": []
+}
