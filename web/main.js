@@ -250,7 +250,7 @@ function renderAdminShell(activeNav, contentHtml) {
             ${eCount > 0 ? `<span class="hidden lg:inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full font-mono text-label-sm ${activeNav === 'eskalasi_faq' ? 'bg-light-primary-container text-light-on-primary border border-light-on-primary/25' : 'bg-light-error-container text-light-on-error-container'}">${eCount}</span>` : ''}
           </a>
           <div class="my-gutter-sm border-t border-light-outline-variant"></div>
-          <a href="#bot" data-nav="bot"
+          <a href="${TELEGRAM_BOT_URL}" target="_blank" rel="noopener noreferrer"
              class="min-h-[44px] px-gutter-md py-gutter-sm rounded-md flex items-center justify-center lg:justify-between gap-gutter-sm text-info bg-info-container/40 hover:bg-info-container transition-colors border border-light-outline-variant">
             <span class="flex items-center gap-gutter-md min-w-0">
               <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">smart_toy</span>
@@ -794,9 +794,9 @@ function renderBot() {
               <a href="${TELEGRAM_BOT_URL}?start=jadwal_iuran" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-headline text-label-lg inline-flex items-center justify-center gap-gutter-xs hover:bg-light-primary-container">
                 <span class="material-symbols-outlined text-[18px]">photo_camera</span><span>Kirim Bukti</span>
               </a>
-              <button type="button" data-act="bot-stop" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-body text-body-md inline-flex items-center justify-center gap-gutter-xs hover:bg-light-surface-container-low">
+              <a href="${TELEGRAM_BOT_URL}?start=info_lain" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-body text-body-md inline-flex items-center justify-center gap-gutter-xs hover:bg-light-surface-container-low">
                 <span class="material-symbols-outlined text-[18px]">notifications_off</span><span>Hentikan</span>
-              </button>
+              </a>
             </div>`
           : '';
       return `<div class="max-w-[88%] self-start flex flex-col gap-gutter-xs">
@@ -845,7 +845,7 @@ function renderBot() {
         </div>
         <div class="flex items-center gap-1">
           <a href="${TELEGRAM_BOT_URL}" target="_blank" rel="noopener noreferrer" class="min-w-[40px] min-h-[40px] px-2 inline-flex items-center justify-center rounded-full hover:bg-light-primary-container font-mono text-label-sm">/start</a>
-          <button type="button" data-act="bot-refresh" class="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full hover:bg-light-primary-container"><span class="material-symbols-outlined text-[22px]">refresh</span></button>
+          <a href="${TELEGRAM_BOT_URL}" target="_blank" rel="noopener noreferrer" class="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full hover:bg-light-primary-container" aria-label="Buka Bot Telegram"><span class="material-symbols-outlined text-[22px]">refresh</span></a>
         </div>
       </header>
 
@@ -1050,13 +1050,22 @@ root.addEventListener('submit', (e) => {
     render();
   } else if (kind === 'bot-chat') {
     const pesan = String(fd.get('pesan') || '').trim();
-    if (!pesan) return;
-    window.open(`${TELEGRAM_BOT_URL}?start=info_lain`, '_blank', 'noopener,noreferrer');
-    state.botChats[state.botPersona].push(
-      { arah: 'masuk', html: esc(pesan), jam: new Date().toTimeString().slice(0, 5).replace(':', '.') },
-      { arah: 'keluar', html: `Membuka percakapan resmi di <a href="${TELEGRAM_BOT_URL}" target="_blank" rel="noopener noreferrer" class="underline text-light-primary font-semibold">@AsistenPasarSleman_bot ↗</a>`, jam: new Date().toTimeString().slice(0, 5).replace(':', '.') }
-    );
-    render();
+    const lower = pesan.toLowerCase();
+    const ctx = /jam|buka|tutup|gerbang|bongkar/.test(lower)
+      ? 'jam_buka'
+      : /jadwal|libur|shift|pindah/.test(lower)
+        ? 'perubahan_jadwal'
+        : /iuran|bayar|tagihan|rekening|transfer|tempo/.test(lower)
+          ? 'jadwal_iuran'
+          : 'info_lain';
+    window.open(`${TELEGRAM_BOT_URL}?start=${ctx}`, '_blank', 'noopener,noreferrer');
+    if (pesan) {
+      state.botChats[state.botPersona].push(
+        { arah: 'masuk', html: esc(pesan), jam: new Date().toTimeString().slice(0, 5).replace(':', '.') },
+        { arah: 'keluar', html: `Membuka percakapan resmi di <a href="${TELEGRAM_BOT_URL}?start=${ctx}" target="_blank" rel="noopener noreferrer" class="underline text-light-primary font-semibold">@AsistenPasarSleman_bot ↗</a>`, jam: new Date().toTimeString().slice(0, 5).replace(':', '.') }
+      );
+      render();
+    }
   }
 });
 
