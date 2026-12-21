@@ -314,7 +314,7 @@ require __DIR__ . '/views/components/admin_shell_start.php';
           <p class="font-body text-body-lg text-light-on-surface-variant max-w-md">
             Tidak ada antrean bukti bayar yang menunggu pemeriksaan untuk periode <?= e(format_periode($periode)) ?>.
           </p>
-          <a href="<?= e(base_url('bot.php')) ?>" target="_blank" class="min-h-[44px] px-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-primary font-headline text-label-lg inline-flex items-center gap-gutter-xs">
+          <a href="https://t.me/AsistenPasarSleman_bot?start=jadwal_iuran" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-primary font-headline text-label-lg inline-flex items-center gap-gutter-xs">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
             <span>Uji Kirim Bukti Baru di Bot Pedagang</span>
           </a>

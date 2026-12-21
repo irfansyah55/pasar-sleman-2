@@ -61,7 +61,7 @@ $flash         = get_flash();
 
         <div class="my-gutter-sm border-t border-light-outline-variant"></div>
 
-        <a href="<?= e(base_url('bot.php')) ?>" target="_blank" rel="noopener"
+        <a href="https://t.me/AsistenPasarSleman_bot" target="_blank" rel="noopener noreferrer"
            class="min-h-[44px] px-gutter-md py-gutter-sm rounded-md flex items-center justify-center lg:justify-between gap-gutter-sm text-info bg-info-container/40 hover:bg-info-container transition-colors duration-state-change border border-light-outline-variant">
           <span class="flex items-center gap-gutter-md min-w-0">
             <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">smart_toy</span>

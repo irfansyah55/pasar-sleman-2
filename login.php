@@ -60,7 +60,7 @@ require __DIR__ . '/views/components/head.php';
           <p class="font-headline text-body-md text-light-on-primary">Ingin menguji sisi Pedagang (Bu Sri)?</p>
           <p class="font-body text-label-sm text-light-on-primary/80">Buka simulator percakapan Telegram Bot yang terhubung langsung ke database.</p>
         </div>
-        <a href="<?= e(base_url('bot.php')) ?>" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-primary font-headline text-label-lg inline-flex items-center justify-center gap-gutter-xs hover:bg-light-surface-container-low shrink-0 transition-colors">
+        <a href="https://t.me/AsistenPasarSleman_bot" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-primary font-headline text-label-lg inline-flex items-center justify-center gap-gutter-xs hover:bg-light-surface-container-low shrink-0 transition-colors">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
           <span>Buka Bot Pedagang</span>
         </a>

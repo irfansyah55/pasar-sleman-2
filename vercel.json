@@ -1,0 +1,23 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": null,
+  "redirects": [
+    { "source": "/index.php", "destination": "/", "permanent": true },
+    { "source": "/login.php", "destination": "/", "permanent": true },
+    { "source": "/verifikasi.php", "destination": "/#verifikasi", "permanent": true },
+    { "source": "/tagihan.php", "destination": "/#tagihan", "permanent": true },
+    { "source": "/eskalasi_faq.php", "destination": "/#faq", "permanent": true },
+    { "source": "/bot.php", "destination": "https://t.me/AsistenPasarSleman_bot", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "same-origin" }
+      ]
+    }
+  ]
+}

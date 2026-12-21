@@ -3,6 +3,15 @@ import Papa from 'papaparse';
 import './style.css';
 
 const root = document.querySelector('#app');
+const TELEGRAM_BOT_URL = 'https://t.me/AsistenPasarSleman_bot';
+const telegramLink = (start = '') => (start ? `${TELEGRAM_BOT_URL}?start=${encodeURIComponent(start)}` : TELEGRAM_BOT_URL);
+const detectTelegramContext = (text = '') => {
+  const lower = String(text || '').toLowerCase();
+  if (/jam|buka|tutup|gerbang|bongkar/.test(lower)) return 'jam_buka';
+  if (/jadwal|libur|shift|pindah|ganti/.test(lower)) return 'perubahan_jadwal';
+  if (/iuran|bayar|tagihan|rekening|transfer|tempo/.test(lower)) return 'jadwal_iuran';
+  return 'info_lain';
+};
 const pages = {
   simulasi: 'Chatbot & Simulasi Bot',
   faq: 'Info & Katalog FAQ',
@@ -140,7 +149,11 @@ function appShell(noticeText = '', isError = false) {
 
   root.innerHTML = `<div class="layout"><aside class="sidebar">
     <a class="site" href="#simulasi"><span class="mark">PS</span><span><strong>Pasar Sleman</strong><small>Unit 2 • Layanan Publik</small></span></a>
-    <nav aria-label="Menu utama">${Object.entries(pages).map(([key, title], index) => `<a href="#${key}" ${active === key ? 'aria-current="page"' : ''}><small>0${index + 1}</small> ${title}</a>`).join('')}</nav>
+    <nav aria-label="Menu utama">${Object.entries(pages).map(([key, title], index) =>
+      key === 'simulasi'
+        ? `<a href="${telegramLink()}" target="_blank" rel="noopener noreferrer" ${active === key ? 'aria-current="page"' : ''}><small>0${index + 1}</small> ${title} ↗</a>`
+        : `<a href="#${key}" ${active === key ? 'aria-current="page"' : ''}><small>0${index + 1}</small> ${title}</a>`
+    ).join('')}</nav>
     <div class="account">${accountBlock}</div>
     </aside><section class="content"><header><p class="eyebrow">Pasar Sleman Unit 2 • Akses Terbuka</p><h1>${pages[active]}</h1></header>
     <div id="notice" class="notice" role="status" tabindex="-1" hidden></div>
@@ -172,9 +185,9 @@ function simulationView() {
         <div class="chat-head">
           <div>
             <strong>Asisten Pasar Sleman</strong>
-            <small>${escape(personaLabels[chatPersona] || personaLabels.umum)}</small>
+            <small>@AsistenPasarSleman_bot • Telegram Resmi</small>
           </div>
-          <button type="button" class="secondary" data-click="resetChat">Reset</button>
+          <a class="secondary btn-link" href="${telegramLink()}" target="_blank" rel="noopener noreferrer">Buka Bot ↗</a>
         </div>
         <div style="padding:.6rem 1rem;border-bottom:1px solid var(--border);background:#f1f5ef;display:flex;align-items:center;justify-content:space-between;gap:.5rem;">
           <label style="font-size:.82rem;margin:0;flex:1;">Mode Pengguna
@@ -188,26 +201,26 @@ function simulationView() {
         <div id="chat-feed" class="chat-feed" aria-live="polite">${bubbles}</div>
         <div class="chat-dock">
           <form class="chat-form" data-form="chat">
-            <input name="message" type="text" placeholder="Tulis pertanyaan pasar..." required autocomplete="off">
-            <button type="submit">Kirim</button>
+            <input name="message" type="text" placeholder="Tulis pertanyaan, lanjut di Telegram..." required autocomplete="off">
+            <button type="submit">Chat Telegram</button>
           </form>
           <div class="chat-grid">
-            <button type="button" data-click="quickAction" data-act="cek-tagihan">Cek Tagihan</button>
-            <button type="button" data-click="quickAction" data-act="aturan-pasar">Aturan Pasar</button>
-            <button type="button" data-click="quickAction" data-act="komoditas">Cek Komoditas</button>
-            <button type="button" data-click="quickAction" data-act="pengurus">Hubungi Pengurus</button>
+            <a class="chat-btn" href="${telegramLink('jam_buka')}" target="_blank" rel="noopener noreferrer">1. Jam buka pasar</a>
+            <a class="chat-btn" href="${telegramLink('perubahan_jadwal')}" target="_blank" rel="noopener noreferrer">2. Perubahan jadwal pedagang</a>
+            <a class="chat-btn" href="${telegramLink('jadwal_iuran')}" target="_blank" rel="noopener noreferrer">3. Jadwal iuran</a>
+            <a class="chat-btn" href="${telegramLink('info_lain')}" target="_blank" rel="noopener noreferrer">4. Informasi/layanan lain</a>
           </div>
         </div>
       </div>
 
       <section class="card" style="margin-top:0;">
-        <h2>Pertanyaan Cepat</h2>
-        <p class="muted">Ketuk salah satu topik di bawah untuk langsung menguji asisten chatbot Pasar Sleman 2:</p>
+        <h2>Mulai Langsung di Telegram</h2>
+        <p class="muted">Semua tombol di bawah membuka langsung bot resmi <strong>@AsistenPasarSleman_bot</strong> beserta konteks pertanyaan Anda:</p>
         <div class="quick-chips">
-          <button type="button" data-click="quickAsk" data-q="Jam buka gerbang selatan buat bongkar sayur jam berapa?">Jam buka gerbang sayur?</button>
-          <button type="button" data-click="quickAsk" data-q="Tarif parkir resmi motor dan mobil berapa?">Tarif parkir motor &amp; mobil?</button>
-          <button type="button" data-click="quickAsk" data-q="Bayar iuran lapak transfer ke rekening mana?">Rekening pembayaran iuran?</button>
-          <button type="button" data-click="quickAsk" data-q="Ada kebakaran atau darurat hubungi nomor mana?">Nomor posko darurat?</button>
+          <a class="chip-link" href="${telegramLink('jam_buka')}" target="_blank" rel="noopener noreferrer">Jam buka pasar ↗</a>
+          <a class="chip-link" href="${telegramLink('perubahan_jadwal')}" target="_blank" rel="noopener noreferrer">Perubahan jadwal pedagang ↗</a>
+          <a class="chip-link" href="${telegramLink('jadwal_iuran')}" target="_blank" rel="noopener noreferrer">Jadwal iuran ↗</a>
+          <a class="chip-link" href="${telegramLink('info_lain')}" target="_blank" rel="noopener noreferrer">Informasi/layanan lain ↗</a>
         </div>
       </section>
     </div>`;
@@ -284,25 +297,15 @@ function localFaqAnswer(text) {
 }
 
 async function sendChat(text) {
+  const ctx = detectTelegramContext(text);
+  const url = telegramLink(ctx);
+  window.open(url, '_blank', 'noopener,noreferrer');
   chatMessages.push({ arah: 'user', html: text });
-  appShell();
-  try {
-    const res = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: text }),
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const result = await res.json();
-    chatMessages.push({
-      arah: 'bot',
-      html: escape(result.reply).replace(/\n/g, '<br>'),
-      sumber: result.sumber || null,
-    });
-  } catch {
-    const fb = localFaqAnswer(text);
-    chatMessages.push({ arah: 'bot', html: escape(fb.reply), sumber: fb.sumber });
-  }
+  chatMessages.push({
+    arah: 'bot',
+    html: `Membuka percakapan di Telegram resmi <strong>@AsistenPasarSleman_bot</strong>.<br><a href="${url}" target="_blank" rel="noopener noreferrer">Klik di sini jika tab Telegram belum terbuka ↗</a>`,
+    sumber: 'Telegram Resmi Pasar Sleman 2',
+  });
   appShell();
 }
 

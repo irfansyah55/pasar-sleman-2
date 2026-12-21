@@ -1,6 +1,6 @@
 /**
  * Basis Pengetahuan FAQ Resmi & Guardrails Pasar Sleman Unit 2
- * Digunakan bersama oleh Netlify Functions (/api/telegram & /api/chat) dan UI publik.
+ * Digunakan bersama oleh Vercel (/api/telegram), Netlify (/api/telegram & /api/chat), dan UI publik.
  */
 
 export const PASAR_FAQ_DOCS = [
@@ -11,10 +11,28 @@ export const PASAR_FAQ_DOCS = [
     sumber: 'Surat Edaran Jam Pasar, Jan 2026',
     kata_kunci: 'jam buka gerbang selatan bongkar muat sayur tutup malam pagi subuh operasional',
     isi_chunk:
-      'Gerbang selatan dibuka mulai pukul 02.30 WIB khusus untuk bongkar muat sayur dan bahan pangan. Kendaraan bongkar muat wajib keluar area pasar sebelum pukul 06.00 WIB. Operasional pasar utama buka sampai pukul 17.00 WIB.',
+      'Gerbang selatan dibuka mulai pukul 02.30 WIB khusus untuk bongkar muat sayur dan bahan pangan. Kendaraan bongkar muat wajib keluar area pasar sebelum pukul 06.00 WIB. Operasional pasar utama buka setiap hari sampai pukul 17.00 WIB.',
   },
   {
     id: 2,
+    judul: 'Perubahan Jadwal Pedagang',
+    kategori: 'Jadwal Pedagang',
+    sumber: 'Pengumuman Paguyuban Unit 2, 2026',
+    kata_kunci: 'perubahan jadwal pedagang libur pindah shift tutup lapak izin tidak jualan',
+    isi_chunk:
+      'Pengajuan perubahan jadwal berjualan, izin tutup lapak sementara, atau pergantian petugas lapak disampaikan minimal H-1 ke Kantor Paguyuban (Lantai 2, pukul 08.00–14.00 WIB) atau melalui Pengurus Paguyuban Pak Dedi (0812-2700-4511). Perubahan jadwal khusus hari besar diumumkan lewat surat edaran resmi dan bot ini.',
+  },
+  {
+    id: 3,
+    judul: 'Jadwal & Rekening Pembayaran Iuran Lapak',
+    kategori: 'Iuran Lapak',
+    sumber: 'Surat Edaran Paguyuban Unit 2, Feb 2026',
+    kata_kunci: 'jadwal bayar iuran rekening bank bpd bri transfer tunai tanggal jatuh tempo denda tagihan',
+    isi_chunk:
+      'Pembayaran iuran lapak jatuh tempo setiap tanggal 3 bulan berikutnya. Transfer ditujukan ke Rekening Bank BPD DIY a.n. Paguyuban Pasar Sleman 2 (No. Rek 004.221.008912) atau bayar tunai di Kantor Paguyuban Lantai 2 pukul 08.00–14.00 WIB. Keterlambatan di atas 7 hari dikenai teguran tertulis.',
+  },
+  {
+    id: 4,
     judul: 'Tarif Parkir Resmi Motor & Mobil',
     kategori: 'Retribusi & Parkir',
     sumber: 'Perda Retribusi Parkir Sleman, 2025',
@@ -23,16 +41,7 @@ export const PASAR_FAQ_DOCS = [
       'Tarif parkir resmi sepeda motor di Pasar Sleman Unit 2 adalah Rp 2.000 per sekali masuk. Tarif mobil pribadi Rp 4.000 dan kendaraan pikap barang Rp 6.000. Pastikan selalu meminta karcis resmi dari petugas berseragam.',
   },
   {
-    id: 3,
-    judul: 'Jadwal & Rekening Pembayaran Iuran Lapak',
-    kategori: 'Iuran Lapak',
-    sumber: 'Surat Edaran Paguyuban Unit 2, Feb 2026',
-    kata_kunci: 'bayar iuran rekening bank bpd bri transfer tunai tanggal jatuh tempo denda tagihan',
-    isi_chunk:
-      'Pembayaran iuran lapak jatuh tempo setiap tanggal 3 bulan berikutnya. Transfer ditujukan ke Rekening Bank BPD DIY a.n. Paguyuban Pasar Sleman 2 (No. Rek 004.221.008912) atau bayar tunai di Kantor Paguyuban Lantai 2 pukul 08.00–14.00 WIB.',
-  },
-  {
-    id: 4,
+    id: 5,
     judul: 'Aturan Kebersihan & Pengelolaan Sampah Lapak',
     kategori: 'Kebersihan',
     sumber: 'SOP Kebersihan Pasar Sleman Unit 2, 2026',
@@ -41,7 +50,7 @@ export const PASAR_FAQ_DOCS = [
       'Setiap pedagang wajib memisahkan sampah organik sisa sayur dan sampah plastik ke dalam kantong terpisah sebelum pukul 15.00 WIB. Dilarang membuang air cucian ikan atau limbah cair ke saluran lorong pejalan kaki.',
   },
   {
-    id: 5,
+    id: 6,
     judul: 'Prosedur Izin Perbaikan & Renovasi Kios',
     kategori: 'Perizinan Lapak',
     sumber: 'Peraturan UPTD Pasar Wilayah II, 2025',
@@ -50,7 +59,7 @@ export const PASAR_FAQ_DOCS = [
       'Pedagang yang akan melakukan perbaikan fisik kios, pengecatan ulang, atau penambahan titik listrik wajib mengajukan surat pemberitahuan ke Kantor UPTD Wilayah II minimal 3 hari sebelumnya.',
   },
   {
-    id: 6,
+    id: 7,
     judul: 'Prosedur Keamanan & Nomor Posko Darurat',
     kategori: 'Keamanan & Darurat',
     sumber: 'Panduan Tanggap Darurat Pasar Sleman, 2026',
