@@ -1,0 +1,240 @@
+/**
+ * Data mock lokal identik 100% dengan screenshot localhost di netlify (1).pdf
+ * Digunakan khusus untuk static build Vercel (ui-localhost-v2) tanpa PHP/MySQL.
+ */
+
+export const TELEGRAM_BOT_URL = 'https://t.me/AsistenPasarSleman_bot';
+
+export const MOCK_ADMINS = [
+  {
+    id: 1,
+    nama: 'Pak Dedi',
+    email: 'dedi@pasarsleman.id',
+    password: 'password123',
+    peran: 'pengurus',
+    wilayah: 'Paguyuban Pasar Sleman Unit 2',
+  },
+  {
+    id: 2,
+    nama: 'Ibu Rina',
+    email: 'rina@uptdsleman.go.id',
+    password: 'password123',
+    peran: 'UPTD',
+    wilayah: 'UPTD Pelayanan Pasar Wilayah II',
+  },
+];
+
+export const PERIODES = ['2026-12', '2026-11', '2026-10'];
+
+export const INITIAL_TAGIHAN = [
+  // Periode November 2026 (12 tagihan: Rp 1.825.000 | 5 Lunas Rp 725.000 [42%] | 3 Menunggu | 4 Belum Bayar)
+  { id: 4, periode: '2026-11', nama: 'Bu Tukiyem', komoditas: 'Bumbu Dapur', nomor_lapak: 'A-02', blok: 'Blok A', nomor_hp: '+6285643112201', telegram_chat_id: 'tg_1003', status_stop_pengingat: 0, nominal: 150000, jatuh_tempo: '2026-12-03', status: 'lunas', metode_bayar: 'transfer' },
+  { id: 2, periode: '2026-11', nama: 'Pak Budi', komoditas: 'Sembako', nomor_lapak: 'A-08', blok: 'Blok A', nomor_hp: '+6281392001122', telegram_chat_id: 'tg_1002', status_stop_pengingat: 0, nominal: 175000, jatuh_tempo: '2026-12-03', status: 'belum_bayar', metode_bayar: null },
+  { id: 1, periode: '2026-11', nama: 'Bu Sri', komoditas: 'Sayur Mayur', nomor_lapak: 'A-14', blok: 'Blok A', nomor_hp: '+6281227004511', telegram_chat_id: 'tg_1001', status_stop_pengingat: 0, nominal: 150000, jatuh_tempo: '2026-12-03', status: 'belum_bayar', metode_bayar: null },
+  { id: 8, periode: '2026-11', nama: 'Bu Warti', komoditas: 'Buah Segar', nomor_lapak: 'A-19', blok: 'Blok A', nomor_hp: '+6282134556677', telegram_chat_id: null, status_stop_pengingat: 0, nominal: 150000, jatuh_tempo: '2026-12-03', status: 'belum_bayar', metode_bayar: null },
+  { id: 10, periode: '2026-11', nama: 'Bu Ngatini', komoditas: 'Tahu & Tempe', nomor_lapak: 'A-21', blok: 'Blok A', nomor_hp: '+6289611223344', telegram_chat_id: 'tg_1008', status_stop_pengingat: 0, nominal: 150000, jatuh_tempo: '2026-12-03', status: 'lunas', metode_bayar: 'transfer' },
+  { id: 3, periode: '2026-11', nama: 'Pak Budi', komoditas: 'Beras & Gula', nomor_lapak: 'B-03', blok: 'Blok B', nomor_hp: '+6281392001122', telegram_chat_id: 'tg_1002', status_stop_pengingat: 0, nominal: 150000, jatuh_tempo: '2026-12-03', status: 'belum_bayar', metode_bayar: null },
+  { id: 11, periode: '2026-11', nama: 'Pak Widodo', komoditas: 'Ikan Segar', nomor_lapak: 'B-07', blok: 'Blok B', nomor_hp: '+6281215667788', telegram_chat_id: 'tg_1009', status_stop_pengingat: 1, nominal: 175000, jatuh_tempo: '2026-12-03', status: 'lunas', metode_bayar: 'tunai' },
+  { id: 5, periode: '2026-11', nama: 'Pak Slamet', komoditas: 'Daging & Ayam', nomor_lapak: 'B-11', blok: 'Blok B', nomor_hp: '+6281578003344', telegram_chat_id: 'tg_1004', status_stop_pengingat: 0, nominal: 200000, jatuh_tempo: '2026-12-03', status: 'menunggu_verifikasi', metode_bayar: 'transfer' },
+  { id: 6, periode: '2026-11', nama: 'Mbak Sari', komoditas: 'Jajanan Pasar', nomor_lapak: 'B-19', blok: 'Blok B', nomor_hp: '+6287738005566', telegram_chat_id: 'tg_1005', status_stop_pengingat: 0, nominal: 150000, jatuh_tempo: '2026-12-03', status: 'menunggu_verifikasi', metode_bayar: 'transfer' },
+  { id: 12, periode: '2026-11', nama: 'Bu Sumiati', komoditas: 'Alat Dapur', nomor_lapak: 'C-02', blok: 'Blok C', nomor_hp: '+6285729889900', telegram_chat_id: 'tg_1010', status_stop_pengingat: 0, nominal: 125000, jatuh_tempo: '2026-12-03', status: 'lunas', metode_bayar: 'transfer' },
+  { id: 7, periode: '2026-11', nama: 'Pak Haryanto', komoditas: 'Kelontong', nomor_lapak: 'C-05', blok: 'Blok C', nomor_hp: '+6281804117788', telegram_chat_id: 'tg_1006', status_stop_pengingat: 0, nominal: 125000, jatuh_tempo: '2026-12-03', status: 'menunggu_verifikasi', metode_bayar: 'transfer' },
+  { id: 9, periode: '2026-11', nama: 'Pak Joko', komoditas: 'Pakaian', nomor_lapak: 'C-12', blok: 'Blok C', nomor_hp: '+6285290112233', telegram_chat_id: 'tg_1007', status_stop_pengingat: 0, nominal: 125000, jatuh_tempo: '2026-12-03', status: 'lunas', metode_bayar: 'transfer' },
+
+  // Periode Oktober 2026 (Historis Lunas)
+  { id: 13, periode: '2026-10', nama: 'Bu Sri', komoditas: 'Sayur Mayur', nomor_lapak: 'A-14', blok: 'Blok A', nomor_hp: '+6281227004511', telegram_chat_id: 'tg_1001', status_stop_pengingat: 0, nominal: 150000, jatuh_tempo: '2026-11-03', status: 'lunas', metode_bayar: 'transfer' },
+  { id: 14, periode: '2026-10', nama: 'Pak Budi', komoditas: 'Sembako', nomor_lapak: 'A-08', blok: 'Blok A', nomor_hp: '+6281392001122', telegram_chat_id: 'tg_1002', status_stop_pengingat: 0, nominal: 175000, jatuh_tempo: '2026-11-03', status: 'lunas', metode_bayar: 'transfer' },
+  { id: 15, periode: '2026-10', nama: 'Bu Tukiyem', komoditas: 'Bumbu Dapur', nomor_lapak: 'A-02', blok: 'Blok A', nomor_hp: '+6285643112201', telegram_chat_id: 'tg_1003', status_stop_pengingat: 0, nominal: 150000, jatuh_tempo: '2026-11-03', status: 'lunas', metode_bayar: 'tunai' },
+];
+
+export const INITIAL_BUKTI = [
+  {
+    id: 2,
+    kode_referensi: 'BB-042',
+    tagihan_id: 5,
+    periode: '2026-11',
+    file_url: '/uploads/bukti/bb_042.svg',
+    file_hash: '5a39ed344ef316d648f24e2be83b13d825b97206f875668efdc86c91f48ee149',
+    nominal_terbaca: 180000,
+    uploaded_at: '2026-11-30 08:16:00',
+    jam: '08.16',
+    status: 'menunggu',
+    verifikator: null,
+    catatan: null,
+    verified_at: null,
+    ai_note: 'Terbaca dari struk Livin\' by Mandiri: Pengirim SLAMET RIYADI, Nominal Rp 180.000 (kurang Rp 20.000 dari tagihan sistem Rp 200.000). Berita: "LAPAK B-11 CICILAN 1".',
+  },
+  {
+    id: 3,
+    kode_referensi: 'BB-043',
+    tagihan_id: 6,
+    periode: '2026-11',
+    file_url: '/uploads/bukti/bb_043.svg',
+    file_hash: '8c0a8fc64ac3b25acc279430aea5ff4da4617c99f0682fa65f0bab7b44970a0d',
+    nominal_terbaca: 150000,
+    uploaded_at: '2026-11-30 09:06:00',
+    jam: '09.06',
+    status: 'menunggu',
+    verifikator: null,
+    catatan: null,
+    verified_at: null,
+    ai_note: 'Terbaca dari struk BPD DIY Mobile: Nominal Rp 150.000 sesuai tagihan. PERINGATAN: hash gambar identik dengan BB-044 (Pak Haryanto, C-05).',
+  },
+  {
+    id: 4,
+    kode_referensi: 'BB-044',
+    tagihan_id: 7,
+    periode: '2026-11',
+    file_url: '/uploads/bukti/bb_043.svg',
+    file_hash: '8c0a8fc64ac3b25acc279430aea5ff4da4617c99f0682fa65f0bab7b44970a0d',
+    nominal_terbaca: 150000,
+    uploaded_at: '2026-11-30 09:12:00',
+    jam: '09.12',
+    status: 'menunggu',
+    verifikator: null,
+    catatan: null,
+    verified_at: null,
+    ai_note: 'Terbaca nominal Rp 150.000 (tagihan C-05 adalah Rp 125.000 — selisih +Rp 25.000). PERINGATAN: hash gambar duplikat dengan BB-043.',
+  },
+  {
+    id: 6,
+    kode_referensi: 'BB-040',
+    tagihan_id: 9,
+    periode: '2026-11',
+    file_url: '/uploads/bukti/bb_041.svg',
+    file_hash: 'a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2',
+    nominal_terbaca: 125000,
+    uploaded_at: '2026-11-28 10:15:00',
+    jam: '10.15',
+    status: 'disetujui',
+    verifikator: 'Pak Dedi',
+    catatan: 'Nominal sesuai dan struk jelas.',
+    verified_at: '28 Nov 2026 • 11.02 WIB',
+    ai_note: 'Nominal sesuai.',
+  },
+];
+
+export const INITIAL_ESKALASI = [
+  {
+    id: 1,
+    pedagang_nama: 'Bu Sri',
+    nomor_lapak: 'A-14',
+    blok: 'Blok A',
+    isi_pesan: 'halo',
+    timestamp: '14 Des 2026 • 19.17 WIB',
+    status_jawaban: 'eskalasi',
+    admin_nama: null,
+    catatan_admin: null,
+  },
+  {
+    id: 2,
+    pedagang_nama: 'Pak Joko',
+    nomor_lapak: 'C-12',
+    blok: 'Blok C',
+    isi_pesan: 'Apakah ada pemotongan tarif iuran selama bulan renovasi atap Blok C?',
+    timestamp: '30 Nov 2026 • 09.18 WIB',
+    status_jawaban: 'eskalasi',
+    admin_nama: null,
+    catatan_admin: null,
+  },
+  {
+    id: 3,
+    pedagang_nama: 'Mbak Sari',
+    nomor_lapak: 'B-19',
+    blok: 'Blok B',
+    isi_pesan: 'Kalau mau balik nama penyewa lapak ke anak kandung syarat dokumennya apa saja ya?',
+    timestamp: '30 Nov 2026 • 07.55 WIB',
+    status_jawaban: 'eskalasi',
+    admin_nama: null,
+    catatan_admin: null,
+  },
+];
+
+export const INITIAL_FAQ = [
+  {
+    id: 1,
+    judul: 'Jam Buka Gerbang & Bongkar Muat Sayur',
+    kategori: 'Jam Operasional',
+    sumber: 'Surat Edaran Jam Pasar, Jan 2026',
+    status_akses: 'publik',
+    versi: 'v2.1',
+    tanggal_berlaku: '2026-01-05',
+    kata_kunci: 'jam buka gerbang selatan bongkar muat sayur tutup malam pagi subuh',
+    isi_chunk: 'Gerbang selatan dibuka mulai pukul 02.30 WIB khusus untuk bongkar muat sayur dan bahan pangan. Kendaraan bongkar muat wajib keluar area pasar sebelum pukul 06.00 WIB. Operasional pasar utama buka sampai pukul 17.00 WIB.',
+  },
+  {
+    id: 2,
+    judul: 'Tarif Parkir Resmi Motor & Mobil',
+    kategori: 'Retribusi & Parkir',
+    sumber: 'Perda Retribusi Parkir Sleman, 2025',
+    status_akses: 'publik',
+    versi: 'v1.4',
+    tanggal_berlaku: '2025-07-01',
+    kata_kunci: 'tarif parkir motor mobil pickup karcis retribusi sepeda',
+    isi_chunk: 'Tarif parkir resmi sepeda motor di Pasar Sleman Unit 2 adalah Rp 2.000 per sekali masuk. Tarif mobil pribadi Rp 4.000 dan kendaraan pikap barang Rp 6.000. Pastikan selalu meminta karcis resmi dari petugas berseragam.',
+  },
+  {
+    id: 3,
+    judul: 'Jadwal & Rekening Pembayaran Iuran Lapak',
+    kategori: 'Iuran Lapak',
+    sumber: 'Surat Edaran Paguyuban Unit 2, Feb 2026',
+    status_akses: 'pedagang',
+    versi: 'v2.0',
+    tanggal_berlaku: '2026-02-01',
+    kata_kunci: 'bayar iuran rekening bank bpd bri transfer tunai tanggal jatuh tempo denda',
+    isi_chunk: 'Pembayaran iuran lapak jatuh tempo setiap tanggal 3 bulan berikutnya. Transfer ditujukan ke Rekening Bank BPD DIY a.n. Paguyuban Pasar Sleman 2 (No. Rek 004.221.008912) atau bayar tunai di Kantor Paguyuban Lantai 2 pukul 08.00–14.00 WIB.',
+  },
+  {
+    id: 4,
+    judul: 'Aturan Kebersihan & Pengelolaan Sampah Lapak',
+    kategori: 'Kebersihan',
+    sumber: 'SOP Kebersihan Pasar Sleman Unit 2, 2026',
+    status_akses: 'pedagang',
+    versi: 'v1.2',
+    tanggal_berlaku: '2026-03-10',
+    kata_kunci: 'sampah kebersihan plastik pilah organik los lorong',
+    isi_chunk: 'Setiap pedagang wajib memisahkan sampah organik sisa sayur dan sampah plastik ke dalam kantong terpisah sebelum pukul 15.00 WIB. Dilarang membuang air cucian ikan atau limbah cair ke saluran lorong pejalan kaki.',
+  },
+  {
+    id: 5,
+    judul: 'Prosedur Izin Perbaikan & Renovasi Kios',
+    kategori: 'Perizinan Lapak',
+    sumber: 'Peraturan UPTD Pasar Wilayah II, 2025',
+    status_akses: 'pedagang',
+    versi: 'v1.0',
+    tanggal_berlaku: '2025-09-15',
+    kata_kunci: 'renovasi perbaikan kios cat atap listrik tambah daya izin uptd',
+    isi_chunk: 'Pedagang yang akan melakukan perbaikan fisik kios, pengecatan ulang, atau penambahan titik listrik wajib mengajukan surat pemberitahuan ke Kantor UPTD Wilayah II minimal 3 hari sebelumnya.',
+  },
+  {
+    id: 6,
+    judul: 'Prosedur Keamanan & Nomor Posko Darurat',
+    kategori: 'Keamanan & Darurat',
+    sumber: 'Panduan Tanggap Darurat Pasar Sleman, 2026',
+    status_akses: 'publik',
+    versi: 'v1.1',
+    tanggal_berlaku: '2026-01-15',
+    kata_kunci: 'darurat keamanan kebakaran satpam posko maling kehilangan listrik korsleting',
+    isi_chunk: 'Jika terjadi keadaan darurat (kebakaran, keributan, kehilangan, atau gangguan listrik), segera hubungi Posko Keamanan Pasar Sleman Unit 2 di 0274-868911 atau WA/Telp Posko 0811-2650-911 (siaga 24 jam).',
+  },
+];
+
+export const INITIAL_BOT_CHATS = {
+  sri: [
+    { arah: 'keluar', html: 'Halo <strong>Bu Sri</strong> (Lapak A-14, Blok A). Nomor HP Anda sudah terhubung dengan akun Telegram ini.', jam: '08.01', intent: 'onboarding' },
+    { arah: 'keluar', html: 'Pengingat iuran lapak periode <strong>2026-11</strong> untuk Lapak <strong>A-14</strong> sebesar <strong>Rp 150.000</strong> jatuh tempo pada <strong>03 Des 2026</strong> (H-3).', jam: '08.05', intent: 'pengingat_h3' },
+    { arah: 'masuk', html: 'jam buka gerbang selatan buat bongkar sayur jam brp ya?', jam: '08.12' },
+    { arah: 'keluar', html: 'Gerbang selatan dibuka mulai pukul 02.30 WIB khusus untuk bongkar muat sayur dan bahan pangan. Kendaraan bongkar muat wajib keluar area pasar sebelum pukul 06.00 WIB. Operasional pasar utama buka sampai pukul 17.00 WIB.', jam: '08.12', sumber: 'Surat Edaran Jam Pasar, Jan 2026' },
+    { arah: 'masuk', html: 'Cek Tagihan', jam: '10.18' },
+    { arah: 'keluar', html: '<strong>Lapak A-14 (Blok A)</strong> • November 2026<br>Nominal: <strong>Rp 150.000</strong> • Jatuh Tempo: 03 Des 2026<br>Status: <strong>Belum Bayar</strong>', jam: '10.18', intent: 'info_tagihan' },
+    { arah: 'masuk', html: 'cek tagihan', jam: '13.40' },
+    { arah: 'keluar', html: 'Tagihan terbaru <strong>Lapak A-14</strong> (November 2026): <strong>Rp 150.000</strong>, jatuh tempo 03 Des 2026. Status: <strong>Belum Bayar</strong>.', jam: '13.40' },
+  ],
+  budi: [
+    { arah: 'keluar', html: 'Halo <strong>Pak Budi</strong> (Lapak A-08 &amp; B-03). Nomor HP Anda sudah terhubung dengan akun Telegram ini.', jam: '08.02' },
+    { arah: 'keluar', html: '<strong>Lapak A-08 (Blok A)</strong>: Rp 175.000 (Belum Bayar)<br><strong>Lapak B-03 (Blok B)</strong>: Rp 150.000 (Belum Bayar)', jam: '08.05', intent: 'info_tagihan' },
+  ],
+  warti: [
+    { arah: 'keluar', html: 'Selamat datang di <strong>Asisten Pasar Sleman Unit 2</strong>. Untuk mengecek tagihan, silakan bagikan nomor HP Anda di Telegram resmi.', jam: '08.00' },
+  ],
+};
